@@ -1,4 +1,5 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React from 'react';
 import {
   Pressable,
@@ -184,12 +185,13 @@ export default function HomeScreen() {
         {QUOTES_DATA.map((quote) => {
           const categoryStyle = getCategoryStyles(quote.categoryColor);
           return (
-            <View
+            <Pressable
               key={quote.id}
               style={[styles.card, {
                 backgroundColor: isDark ? '#2d2c33' : '#ffffff',
                 borderColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'transparent',
               }]}
+              onPress={() => router.push('/quote-detail')}
             >
               <View style={styles.cardHeader}>
                 <View style={[styles.categoryTag, {
@@ -227,7 +229,7 @@ export default function HomeScreen() {
                   />
                 </Pressable>
               </View>
-            </View>
+            </Pressable>
           );
         })}
 
